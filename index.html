@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>КОНВЕРТ — кофейня и закрытый бургер, Минск</title>
+  <meta name="description" content="КОНВЕРТ. Кофе днём, закрытый бургер как запечатанное письмо. Минск, Зыбицкая. Цены в белорусских рублях.">
+  <meta name="theme-color" content="#0B0907">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="cursor" aria-hidden="true"><i></i></div>
+  <div class="crop tl" aria-hidden="true"></div>
+  <div class="crop tr" aria-hidden="true"></div>
+  <div class="crop bl" aria-hidden="true"></div>
+  <div class="crop br" aria-hidden="true"></div>
+
+  <div id="boot" class="boot">
+    <div class="boot-seal">
+      <svg viewBox="0 0 120 120" aria-hidden="true">
+        <circle cx="60" cy="60" r="56" fill="#8B2E1F"/>
+        <circle cx="60" cy="60" r="46" fill="none" stroke="#C4A36A" stroke-width="1.4"/>
+        <path d="M60 28l7.2 22.2H91L71.4 64.2 78.6 87 60 73.4 41.4 87l7.2-22.8L29 50.2h23.8z" fill="#EDE4D4"/>
+      </svg>
+    </div>
+    <p class="boot-kicker">гриф снимается</p>
+    <p class="boot-title">КОНВЕРТ</p>
+  </div>
+
+  <a class="skip" href="#hero">к содержанию</a>
+
+  <header class="nav">
+    <a class="nav-mark" href="#hero">КОНВЕРТ</a>
+    <nav class="nav-links" id="menu">
+      <a href="#coffee">кофе</a>
+      <a href="#burgers">бургеры</a>
+      <a href="#visit">визит</a>
+    </nav>
+    <button class="nav-cart" id="cartBtn" type="button" aria-controls="drawer" aria-expanded="false">
+      <span>конверт</span>
+      <b id="cartCount">0</b>
+    </button>
+    <button class="nav-burger" id="navToggle" type="button" aria-label="меню" aria-expanded="false">
+      <i></i><i></i>
+    </button>
+  </header>
+
+  <main>
+    <section id="hero" class="hero">
+      <p class="hero-kicker reveal">
+        <span>53°54′N 27°33′E</span>
+        <span>минск · зыбицкая 9</span>
+        <span>гриф: для своих</span>
+      </p>
+      <h1 class="hero-title">
+        <span class="hero-line">КОН</span>
+        <span class="hero-line hero-line-cut">ВЕРТ</span>
+      </h1>
+      <div class="hero-orb">
+        <img src="img/hero.jpg" alt="Закрытый бургер-конверт и эспрессо на чёрной стали">
+        <svg class="orb-ring" viewBox="0 0 200 200" aria-hidden="true">
+          <defs>
+            <path id="orbPath" d="M100,18 a82,82 0 1,1 0,164 a82,82 0 1,1 0,-164"/>
+          </defs>
+          <text>
+            <textPath href="#orbPath">закрытый бургер · кофейня · минск · печать · </textPath>
+          </text>
+        </svg>
+      </div>
+      <p class="hero-lead reveal">Мы не показываем начинку.<br>Конверт вскрывается зубами.</p>
+      <div class="hero-cta reveal">
+        <a class="btn btn-brass" href="#burgers">вскрыть меню</a>
+        <a class="btn btn-ghost" href="#visit">стол на вечер</a>
+      </div>
+      <p class="hero-note">открытый бургер <s>существует</s> запрещён</p>
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee-track">
+          <span>закрыто для всех · открыто для своих · кофе 08:00 · печать 12:00 · Br · минск · конверт · </span>
+          <span>закрыто для всех · открыто для своих · кофе 08:00 · печать 12:00 · Br · минск · конверт · </span>
+        </div>
+      </div>
+    </section>
+
+    <section class="manifesto" id="manifesto">
+      <div class="mani-index">01 / доктрина</div>
+      <figure class="mani-shot">
+        <img src="img/tear.jpg" alt="Руки вскрывают закрытый бургер, сыр тянется из шва">
+        <figcaption>вскрытие · дом. печать «K»</figcaption>
+      </figure>
+      <div class="mani-copy">
+        <p class="eyebrow">не бургер. письмо.</p>
+        <h2>Булочка — конверт.<br>Начинка — гриф.</h2>
+        <p>Закрытый бургер в КОНВЕРТе запечатан целиком: шов защипнут, сверху — клеймо. Пока конверт цел, вы не знаете, что внутри. Это не каприз. Это договор.</p>
+        <p>Днём — кофе как смола. После двенадцати — кухня, которая не выкладывает карты на стол. Минск, нижняя Зыбицкая, дверь с сургучом.</p>
+        <ul class="mani-facts">
+          <li><b>08:00</b> первая печать эспрессо</li>
+          <li><b>12:00</b> вскрытие кухни</li>
+          <li><b>18:00</b> секретная смена</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="coffee" id="coffee">
+      <div class="sec-head">
+        <p class="sec-num">02</p>
+        <div>
+          <p class="eyebrow">горячее · с 08:00</p>
+          <h2>Кофе, который держит гриф</h2>
+        </div>
+        <p class="sec-side">обжарка под себя · фильтр дня пишется мелом · цены в Br</p>
+      </div>
+      <div class="coffee-grid">
+        <figure class="coffee-portrait">
+          <img src="img/espresso.jpg" alt="Эспрессо льётся из латунного холдера в толстую чашку">
+          <figcaption>печать · 25 мл · 6 Br</figcaption>
+          <div class="steam" aria-hidden="true"><span></span><span></span><span></span></div>
+        </figure>
+        <div class="menu-stack" data-kind="coffee">
+          <article class="row" data-id="esp" data-name="Эспрессо «Печать»" data-price="6">
+            <span class="row-name">Эспрессо «Печать»</span>
+            <span class="row-dot"></span>
+            <span class="row-desc">смола, 25 мл</span>
+            <span class="row-price">6 Br</span>
+            <button type="button" class="row-add" data-add>запечатать</button>
+          </article>
+          <article class="row" data-id="amer" data-name="Американо" data-price="7">
+            <span class="row-name">Американо</span>
+            <span class="row-dot"></span>
+            <span class="row-desc">длинный, без извинений</span>
+            <span class="row-price">7 Br</span>
+            <button type="button" class="row-add" data-add>запечатать</button>
+          </article>
+          <article class="row" data-id="flat" data-name="Флэт уайт «Смола»" data-price="11">
+            <span class="row-name">Флэт уайт «Смола»</span>
+            <span class="row-dot"></span>
+            <span class="row-desc">молоко как конверт</span>
+            <span class="row-price">11 Br</span>
+            <button type="button" class="row-add" data-add>запечатать</button>
+          </article>
+          <article class="row" data-id="cap" data-name="Капучино" data-price="10">
+            <span class="row-name">Капучино</span>
+            <span class="row-dot"></span>
+            <span class="row-desc">классика, 180 мл</span>
+            <span class="row-price">10 Br</span>
+            <button type="button" class="row-add" data-add>запечатать</button>
+          </article>
+          <article class="row" data-id="raf" data-name="Раф «Конверт»" data-price="14">
+            <span class="row-name">Раф «Конверт»</span>
+            <span class="row-dot"></span>
+            <span class="row-desc">сливки, ваниль, печать</span>
+            <span class="row-price">14 Br</span>
+            <button type="button" class="row-add" data-add>запечатать</button>
+          </article>
+          <article class="row" data-id="filter" data-name="Фильтр дня" data-price="13">
+            <span class="row-name">Фильтр дня</span>
+            <span class="row-dot"></span>
+            <span class="row-desc">V60, пишется на грифеле</span>
+            <span class="row-price">13 Br</span>
+            <button type="button" class="row-add" data-add>запечатать</button>
+          </article>
+          <article class="row" data-id="cocoa" data-name="Какао с перцем" data-price="12">
+            <span class="row-name">Какао с перцем</span>
+            <span class="row-dot"></span>
+            <span class="row-desc">горькое, тёплое, странное</span>
+            <span class="row-price">12 Br</span>
+            <button type="button" class="row-add" data-add>запечатать</button>
+          </article>
+          <article class="row" data-id="cold" data-name="Cold brew" data-price="13">
+            <span class="row-name">Cold brew</span>
+            <span class="row-dot"></span>
+            <span class="row-desc">12 часов, без льда вранья</span>
+            <span class="row-price">13 Br</span>
+            <button type="button" class="row-add" data-add>запечатать</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="burgers" id="burgers">
+      <div class="sec-head invert">
+        <p class="sec-num">03</p>
+        <div>
+          <p class="eyebrow">закрытая кухня · с 12:00</p>
+          <h2>Конверты, не бургеры</h2>
+        </div>
+        <p class="sec-side">нажми карточку — вскрой. секретное слово живёт на сайте.</p>
+      </div>
+      <div class="env-rail">
+        <article class="env" data-id="secret" data-name="«Секрет»" data-price="34">
+          <button type="button" class="env-face" aria-expanded="false">
+            <span class="env-stamp">01</span>
+            <img src="img/burger-secret.jpg" alt="Закрытый smash-бургер с защипнутым швом">
+            <span class="env-meta"><b>«Секрет»</b><i>34 Br</i></span>
+          </button>
+          <div class="env-letter">
+            <p>Говядина, чеддер, луковый джем, соус «печать». Шов защипнут. Клеймо сверху. Пока цел — никто не знает.</p>
+            <button type="button" class="btn btn-blood" data-add>запечатать · 34 Br</button>
+          </div>
+        </article>
+        <article class="env" data-id="coal" data-name="«Уголь»" data-price="32">
+          <button type="button" class="env-face" aria-expanded="false">
+            <span class="env-stamp">02</span>
+            <img src="img/burger-coal.jpg" alt="Угольно-чёрный закрытый бургер в чугуне">
+            <span class="env-meta"><b>«Уголь»</b><i>32 Br</i></span>
+          </button>
+          <div class="env-letter">
+            <p>Smash до сажи, пикл, угольный соус. Корка как брикет. Дым держит форму конверта.</p>
+            <button type="button" class="btn btn-blood" data-add>запечатать · 32 Br</button>
+          </div>
+        </article>
+        <article class="env" data-id="red" data-name="«Красный»" data-price="38">
+          <button type="button" class="env-face" aria-expanded="false">
+            <span class="env-stamp">03</span>
+            <img src="img/burger-red.jpg" alt="Свёкольный закрытый бургер с сургучным оттенком">
+            <span class="env-meta"><b>«Красный»</b><i>38 Br</i></span>
+          </button>
+          <div class="env-letter">
+            <p>Булочка со свёклой, редкий стейк, хрен, укроп. Выглядит как сургуч. Естся как письмо с грифом.</p>
+            <button type="button" class="btn btn-blood" data-add>запечатать · 38 Br</button>
+          </div>
+        </article>
+        <article class="env" data-id="mush" data-name="«Грибной»" data-price="29">
+          <button type="button" class="env-face" aria-expanded="false">
+            <span class="env-stamp">04</span>
+            <img src="img/burger-mushroom.jpg" alt="Грибной закрытый бургер на костяной тарелке">
+            <span class="env-meta"><b>«Грибной»</b><i>29 Br</i></span>
+          </button>
+          <div class="env-letter">
+            <p>Эринги, таледжо, чабрец. Без мяса, без оправданий. Лесной конверт.</p>
+            <button type="button" class="btn btn-blood" data-add>запечатать · 29 Br</button>
+          </div>
+        </article>
+        <article class="env" data-id="breakfast" data-name="«Завтрак»" data-price="27">
+          <button type="button" class="env-face" aria-expanded="false">
+            <span class="env-stamp">05</span>
+            <img src="img/burger-breakfast.jpg" alt="Завтрак-конверт с яйцом, которое проступает из шва">
+            <span class="env-meta"><b>«Завтрак»</b><i>27 Br</i></span>
+          </button>
+          <div class="env-letter">
+            <p>Яйцо, бекон, закрытый шов. Желток имеет право на побег. С 08:00, пока не кончится.</p>
+            <button type="button" class="btn btn-blood" data-add>запечатать · 27 Br</button>
+          </div>
+        </article>
+        <article class="env" data-id="double" data-name="«Двойная печать»" data-price="44">
+          <button type="button" class="env-face" aria-expanded="false">
+            <span class="env-stamp">06</span>
+            <img src="img/burger-double.jpg" alt="Два закрытых бургера, связанных крафтовой лентой">
+            <span class="env-meta"><b>«Двойная печать»</b><i>44 Br</i></span>
+          </button>
+          <div class="env-letter">
+            <p>Два конверта, соус «смола», крафт на талии. Для тех, кому одного грифа мало.</p>
+            <button type="button" class="btn btn-blood" data-add>запечатать · 44 Br</button>
+          </div>
+        </article>
+        <article class="env env-secret" id="secretEnv" hidden data-id="smola" data-name="«Смола»" data-price="48">
+          <button type="button" class="env-face" aria-expanded="false">
+            <span class="env-stamp">XX</span>
+            <img src="img/hero.jpg" alt="Секретный конверт дома">
+            <span class="env-meta"><b>«Смола»</b><i>48 Br</i></span>
+          </button>
+          <div class="env-letter">
+            <p>Вы знаете слово. Чёрный чеддер, копчёный желток, соус, которого нет в меню. Только после 18:00.</p>
+            <button type="button" class="btn btn-blood" data-add>запечатать · 48 Br</button>
+          </div>
+        </article>
+      </div>
+      <p class="rail-hint">листай конверты → · нажми, чтобы вскрыть</p>
+    </section>
+
+    <section class="sides">
+      <div class="sides-grid">
+        <article class="side-card" data-id="potato" data-name="Картофель на саже" data-price="9">
+          <h3>Картофель на саже</h3>
+          <p>9 Br</p>
+          <button type="button" data-add>в конверт</button>
+        </article>
+        <article class="side-card" data-id="pickle" data-name="Соленья дома" data-price="7">
+          <h3>Соленья дома</h3>
+          <p>7 Br</p>
+          <button type="button" data-add>в конверт</button>
+        </article>
+        <article class="side-card" data-id="soup" data-name="Суп дня" data-price="11">
+          <h3>Суп дня</h3>
+          <p>11 Br</p>
+          <button type="button" data-add>в конверт</button>
+        </article>
+      </div>
+    </section>
+
+    <section class="gallery" aria-label="галерея">
+      <div class="gal-item gal-a"><img src="img/interior.jpg" alt="Ночной интерьер: дубовая стойка, латунная кофемашина, дождь за арками"></div>
+      <div class="gal-item gal-b"><img src="img/espresso.jpg" alt="Крупный план эспрессо"></div>
+      <div class="gal-item gal-c"><img src="img/burger-coal.jpg" alt="Угольный конверт"></div>
+      <div class="gal-item gal-d"><img src="img/tear.jpg" alt="Вскрытие конверта"></div>
+      <p class="gal-word" aria-hidden="true">ЗАКРЫТО</p>
+    </section>
+
+    <section class="visit" id="visit">
+      <div class="sec-head">
+        <p class="sec-num">04</p>
+        <div>
+          <p class="eyebrow">координаты</p>
+          <h2>Дверь с сургучом</h2>
+        </div>
+      </div>
+      <div class="visit-grid">
+        <figure class="visit-shot">
+          <img src="img/interior.jpg" alt="Интерьер КОНВЕРТа ночью">
+        </figure>
+        <div class="visit-card">
+          <p class="stamp-label">адрес / часы</p>
+          <p class="addr">Минск<br>ул. Зыбицкая, 9<br>двор, чёрная дверь</p>
+          <ul class="hours">
+            <li><span>кофе</span><span>08:00 — 00:00</span></li>
+            <li><span>кухня</span><span>12:00 — 23:00</span></li>
+            <li><span>секрет</span><span>после 18:00</span></li>
+          </ul>
+          <p class="phone"><a href="tel:+375291700007">+375 29 170-00-07</a></p>
+        </div>
+        <form class="letter" id="bookForm">
+          <p class="stamp-label">оборот конверта</p>
+          <label>имя<input name="name" required autocomplete="name"></label>
+          <label>телефон<input name="phone" required type="tel" autocomplete="tel" placeholder="+375"></label>
+          <div class="letter-row">
+            <label>дата<input name="date" required type="date"></label>
+            <label>гости<input name="guests" required type="number" min="1" max="8" value="2"></label>
+          </div>
+          <label>пометка<textarea name="note" rows="3" placeholder="окно / бар / без молока"></textarea></label>
+          <button class="btn btn-brass" type="submit">запечатать бронь</button>
+          <p class="form-ok" id="formOk" hidden>Конверт принят. Мы перезвоним.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p class="foot-giant" aria-hidden="true">ЗАКРЫТО</p>
+    <div class="foot-row">
+      <p>© 2026 КОНВЕРТ, Минск</p>
+      <p>цены в белорусских рублях · Br</p>
+      <p>чистое html · без библиотек</p>
+    </div>
+  </footer>
+
+  <aside class="drawer" id="drawer" hidden>
+    <div class="drawer-sheet">
+      <header>
+        <h2>ваш конверт</h2>
+        <button type="button" class="drawer-x" id="cartClose" aria-label="закрыть">×</button>
+      </header>
+      <ul class="drawer-list" id="cartList"></ul>
+      <p class="drawer-empty" id="cartEmpty">пусто. запечатайте кофе или бургер.</p>
+      <footer>
+        <p>итого <b id="cartTotal">0 Br</b></p>
+        <button type="button" class="btn btn-brass" id="cartSeal">запечатать заказ</button>
+      </footer>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast" hidden></div>
+  <script src="js/main.js"></script>
+</body>
+</html>
