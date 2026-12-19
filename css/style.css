@@ -166,3 +166,16 @@ html{overflow-x:hidden}.hero{overflow-x:clip}.ph{display:block}
 @media(max-width:860px){.env-buy{flex-direction:row!important;align-items:center!important;gap:10px}.env-buy .btn{margin-left:auto}}
 .nav a{white-space:nowrap}
 .mk img,.bm img{width:100%;height:100%;display:block}.bm img{height:auto}
+
+/* v3: кольцо крупнее, контакты в шапке, плотнее блоки на телефоне */
+.orb{width:min(76vw,440px)}
+.ring{left:-12%;top:-12%;width:124%;height:124%}
+.ring text{font:600 14px Rubik;letter-spacing:.02em}
+.hphone{display:none;width:40px;height:40px;border-radius:50%;background:var(--ac);color:#fff;place-items:center;flex:none}
+.hphone svg{width:20px;height:20px}
+@media(max-width:860px){
+.hphone{display:grid}.hd .wrap{gap:8px}.cartbtn{padding:8px 10px}
+section{padding:18px 0}h2{margin-bottom:14px}.hero{padding:18px 0 6px}.orb{margin:30px auto}
+.two{gap:14px}.box{padding:18px}.ft{margin-top:12px}
+}
+@media(max-width:480px){.mosaic{grid-template-rows:auto;gap:8px}}
