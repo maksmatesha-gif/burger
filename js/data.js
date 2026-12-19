@@ -7,7 +7,8 @@ const SITE={
   tg:"https://t.me/username", viber:"viber://chat?number=%2B375290000000",
   wa:"https://wa.me/375290000000", ig:"https://instagram.com/username",
   tgUser:"username", waNumber:"375290000000",
-  endpoint:"",            // URL приёма заявок (Formspree, свой скрипт и т.п.)
+  web3key:"",             // вариант 1: ключ Web3Forms (заявки на почту)
+  endpoint:"",            // вариант 2: URL вашего Cloudflare Worker (заявки в Telegram), см. SETUP.md
   ymId:0,                 // номер счётчика Яндекс.Метрики (0 — выключено)
   open:"11:00", close:"23:00",
   legal:{name:"", unp:"", reg:""},   // реквизиты продавца: название/ИП, УНП, данные о регистрации в Торговом реестре

@@ -12,15 +12,16 @@ const page=document.body.dataset.page;
 const track=(n,d)=>{(window.dataLayer=window.dataLayer||[]).push({event:n,...d});if(S.ymId&&window.ym)window.ym(S.ymId,"reachGoal",n)};
 if(S.ymId){(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();k=e.createElement(t);a=e.getElementsByTagName(t)[0];k.async=1;k.src=r;a.parentNode.insertBefore(k,a)})(window,document,"script","https://mc.yandex.ru/metrika/tag.js","ym");window.ym(S.ymId,"init",{clickmap:true,trackLinks:true,accurateTrackBounce:true})}
 document.head.insertAdjacentHTML("beforeend",`<script type="application/ld+json">${JSON.stringify({"@context":"https://schema.org","@type":"FoodEstablishment",name:S.name,telephone:S.phone,servesCuisine:"Шашлык",priceRange:"BYN",address:{"@type":"PostalAddress",addressLocality:S.city,addressCountry:"BY",streetAddress:S.address},geo:{"@type":"GeoCoordinates",latitude:S.lat,longitude:S.lng},openingHours:`Mo-Su ${S.open}-${S.close}`,sameAs:[S.tg,S.ig]})}<\/script>`);
+const MARK='<svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="#a3243b"/><g transform="translate(24 86) rotate(-35)"><rect y="-2" width="92" height="4" rx="2" fill="#fff"/><rect x="14" y="-17" width="24" height="34" rx="9" fill="#f4b63f"/><rect x="42" y="-17" width="10" height="34" rx="5" fill="#cdb2e0"/><rect x="56" y="-17" width="24" height="34" rx="9" fill="#f4b63f"/></g></svg>';
 const nav=[["index.html","Главная","index"],["menu.html","Меню","menu"],["contacts.html#delivery","Доставка и оплата","delivery"],["contacts.html","Контакты","contacts"]];
-document.body.insertAdjacentHTML("afterbegin",`<header class="hd"><div class="wrap"><a class="logo" href="index.html">${S.name}</a>
+document.body.insertAdjacentHTML("afterbegin",`<header class="hd"><div class="wrap"><a class="logo" href="index.html"><span class="mk">${MARK}</span>${S.name}</a>
 <nav class="nav" id="nav">${nav.map(n=>`<a href="${n[0]}"${n[2]===page?' aria-current="page"':""}>${n[1]}</a>`).join("")}</nav><span class="sp"></span>
 <div class="socs">${socs()}</div><a class="tel" href="tel:${S.phoneHref}">${S.phone}</a>
 <button class="btn sm line" data-cb type="button">Звонок</button>
 <a class="cartbtn" href="cart.html" aria-label="Корзина">Корзина <b id="cnt">0</b></a>
 <button class="burger" id="bg" type="button" aria-label="Меню">☰</button></div></header>`);
 const L=S.legal;
-document.body.insertAdjacentHTML("beforeend",`<footer class="ft"><div class="wrap"><div><a class="logo" href="index.html">${S.name}</a><p>Шашлык на мангале с доставкой по г. ${S.city}.</p><div class="socs" style="margin-top:10px">${socs()}</div></div>
+document.body.insertAdjacentHTML("beforeend",`<footer class="ft"><div class="wrap"><div><a class="logo" href="index.html"><span class="mk">${MARK}</span>${S.name}</a><p>Шашлык на мангале с доставкой по г. ${S.city}.</p><div class="socs" style="margin-top:10px">${socs()}</div></div>
 <div><h4>Меню</h4><p><a href="menu.html">Всё меню</a></p><p><a href="cart.html">Корзина</a></p><p><a href="contacts.html#delivery">Доставка и оплата</a></p><p><a href="contacts.html">Контакты</a></p></div>
 <div><h4>Контакты</h4><p><a href="tel:${S.phoneHref}">${S.phone}</a></p><p>${S.address}</p><p>${S.hours}</p></div>
 <p class="cp">© ${new Date().getFullYear()} ${S.name}. Цены в белорусских рублях (Br). ${L.name?`${L.name}, УНП ${L.unp}. `:""}<a href="legal.html">Оферта, конфиденциальность, реквизиты</a></p></div></footer>
@@ -28,6 +29,9 @@ document.body.insertAdjacentHTML("beforeend",`<footer class="ft"><div class="wra
 <div class="modal" id="cbm" hidden><div class="box"><button class="x" type="button" data-x aria-label="Закрыть">×</button><h3 style="margin-bottom:12px;font-size:1.4rem">Перезвоним за 5 минут</h3>
 <form data-form="Заказать звонок"><label>Имя<input name="name" required autocomplete="name"></label><label>Телефон<input name="phone" type="tel" required placeholder="+375" autocomplete="tel"></label>
 <button class="btn">Жду звонка</button></form></div></div><div class="toast" id="toast" hidden></div>`);
+const boot=$("#boot");
+if(boot){if(document.documentElement.classList.contains("noboot"))boot.remove();else{$(".bn",boot).textContent=S.name;const hide=()=>{boot.classList.add("done");try{sessionStorage.setItem("ugli-boot","1")}catch{}};addEventListener("load",()=>setTimeout(hide,1100));setTimeout(hide,3000)}}
+$$("form[data-form]").forEach(f=>f.insertAdjacentHTML("afterbegin",'<input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">'));
 $$("form[data-form]:not([data-order])").forEach(f=>f.insertAdjacentHTML("beforeend",'<p class="fine">Отправляя форму, вы соглашаетесь с <a href="legal.html#privacy">политикой конфиденциальности</a>.</p>'));
 $$("[data-s]").forEach(e=>{const k=e.dataset.s;e.textContent=["minOrder","freeFrom","fee"].includes(k)?S[k]+" Br":S[k]});
 const toast=m=>{const t=$("#toast");t.textContent=m;t.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>t.hidden=true,1800)};
@@ -44,11 +48,13 @@ const img=p=>`<img src="img/menu/${p.id}.jpg" alt="${p.name}" loading="lazy" wid
 const TG={hit:"Хит",new:"Новинка",hot:"Остро"};
 const srv=p=>["pork","chicken","beef","fish","lula"].includes(p.cat)?`<p class="srv">С маринованным луком и зеленью, лаваш отдельно${p.tag==="hot"?" · острое":""}</p>`:p.cat==="marinade"?'<p class="srv">Сырое, вес указан до приготовления</p>':"";
 const card=p=>{const s=SC[p.id],d=s?`${s[1]}: ${s[2].join(", ")}`:p.desc;return`<article class="card" data-id="${p.id}"><div class="ph">${img(p)}${p.tag?`<span class="tag ${p.tag}">${TG[p.tag]}</span>`:""}</div><div class="cb"><h3>${p.name}</h3><p class="d">${d}</p>${srv(p)}<div class="buy"><b>${byn(p.price)}<small>${p.w}</small></b><button class="btn sm" type="button" data-add>В корзину</button></div></div></article>`};
-const sets=$("#sets");if(sets)sets.innerHTML=SETS.map(([id,who,comp])=>{const p=P[id];return`<article class="card setc" data-id="${id}"><div class="cb"><span class="who">${who}</span><h3>${p.name}</h3><ul class="comp">${comp.map(x=>`<li>${x}</li>`).join("")}</ul><div class="buy"><b>${byn(p.price)}<small>${p.w}</small></b><button class="btn sm" type="button" data-add>В корзину</button></div></div></article>`}).join("");
+const sets=$("#sets");if(sets){sets.innerHTML=SETS.map(([id,who,comp])=>{const p=P[id];return`<article class="env" data-id="${id}"><button class="env-face" type="button" aria-expanded="false"><div class="ph">${img(p)}<i class="flap"></i><b class="seal">${S.name[0]}</b><span class="who">${who}</span></div><span class="env-meta"><b>${p.name}</b><small>${p.w} · нажмите, чтобы вскрыть состав</small></span></button><div class="env-letter"><div><ul class="comp">${comp.map(x=>`<li>${x}</li>`).join("")}</ul></div></div><div class="buy env-buy"><b>${byn(p.price)}</b><button class="btn sm" type="button" data-add>В корзину</button></div></article>`}).join("");
+ sets.addEventListener("click",e=>{const f=e.target.closest(".env-face");if(!f)return;const c=f.closest(".env"),o=c.classList.toggle("is-open");f.setAttribute("aria-expanded",o);f.querySelector("small").textContent=o?"нажмите, чтобы закрыть":P[c.dataset.id].w+" · нажмите, чтобы вскрыть состав"})}
 const hits=$("#hits");if(hits)hits.innerHTML=Object.values(P).filter(p=>p.tag==="hit"&&p.cat!=="sets").map(card).join("");
 const why=$("#why");if(why)why.innerHTML=WHY.map(w=>`<div class="box"><h3>${w[0]}</h3><p>${w[1]}</p></div>`).join("");
 if(REVIEWS.length&&$("#revSec")){$("#revSec").hidden=false;$("#revs").innerHTML=REVIEWS.map(r=>`<figure class="box" style="margin:0"><blockquote>${r.text}</blockquote><figcaption>${r.name}${r.src?` · ${r.url?`<a href="${r.url}" target="_blank" rel="noopener">${r.src}</a>`:r.src}`:""}</figcaption></figure>`).join("")}
-const chips=$("#chips");if(chips)chips.innerHTML=CATS.map(c=>`<a class="chip" href="menu.html#${c[0]}">${c[1]}</a>`).join("");
+const CI={sets:"set2",pork:"p1",chicken:"c2",beef:"b1",lula:"l1",sides:"s1",marinade:"m1",sauce:"z3"};
+const chips=$("#chips");if(chips)chips.innerHTML=CATS.map(c=>`<a class="tile" href="menu.html#${c[0]}">${CI[c[0]]?`<img src="img/menu/${CI[c[0]]}.jpg" alt="" loading="lazy" onerror="this.remove()">`:""}<span>${c[1]}</span></a>`).join("");
 const mn=$("#menuBox");if(mn){$("#tabs").innerHTML=CATS.map(c=>`<a class="chip" href="#${c[0]}">${c[1]}</a>`).join("");
  mn.innerHTML=CATS.map(c=>`<section class="menu-sec" id="${c[0]}"><h2>${c[1]}</h2><div class="grid">${Object.values(P).filter(p=>p.cat===c[0]).map(card).join("")}</div></section>`).join("")}
 $$("[data-map]").forEach(m=>{const d=.012;m.innerHTML=`<iframe class="map" loading="lazy" title="Карта: ${S.address}" src="https://www.openstreetmap.org/export/embed.html?bbox=${S.lng-d},${S.lat-d/2},${S.lng+d},${S.lat+d/2}&layer=mapnik&marker=${S.lat},${S.lng}"></iframe>`});
@@ -86,9 +92,10 @@ document.addEventListener("submit",async e=>{const f=e.target.closest("[data-for
   Ln.push(...Object.entries(t.c).map(([i,n])=>`${P[i].name} × ${n} = ${byn(P[i].price*n)}`),`Доставка: ${byn(t.fee)}`,`ИТОГО: ${byn(t.total)}`,"",mode==="pickup"?"Самовывоз":`Адрес: ${d.street}, кв. ${d.flat||"-"}, эт. ${d.floor||"-"}`,`Время: ${d.when==="later"?`${d.date} ${d.tm}`:"как можно скорее"}`,`Оплата: ${d.pay}`)}
  Ln.push(`Имя: ${d.name}`,`Тел.: ${d.phone}`);if(d.note)Ln.push(`Комментарий: ${d.note}`);
  const text=Ln.join("\n");let sent=false;
- if(S.endpoint){try{sent=(await fetch(S.endpoint,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({kind,text,...d})})).ok}catch{}}
+ if(d.website){sent=true}else if(S.web3key){try{const r=await fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({access_key:S.web3key,subject:`${S.name}: ${kind}`,from_name:S.name,name:d.name,phone:d.phone,message:text})});sent=r.ok&&(await r.json()).success}catch{}}
+ else if(S.endpoint){try{sent=(await fetch(S.endpoint,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({kind,text,name:d.name,phone:d.phone})})).ok}catch{}}
  const q=encodeURIComponent(text),host=isO?cb:(f.closest(".box")||f.parentElement);
- const msg=sent?"Мы свяжемся с вами в ближайшее время.":S.endpoint?`Не удалось отправить автоматически. Отправьте заявку в мессенджер или позвоните: ${S.phone}.`:"Отправьте заявку в мессенджер — так мы увидим её сразу. Корзина сохранится, пока вы не отправите.";
+ const msg=sent?"Мы свяжемся с вами в ближайшее время.":(S.endpoint||S.web3key)?`Не удалось отправить автоматически. Отправьте заявку в мессенджер или позвоните: ${S.phone}.`:"Отправьте заявку в мессенджер — так мы увидим её сразу. Корзина сохранится, пока вы не отправите.";
  host.innerHTML=`<div class="${isO?"box ":""}done"><h3>${sent?"Заявка принята":"Почти готово"}</h3><p>${msg}</p>${sent?"":`<div class="cta"><a class="btn green" data-clear target="_blank" rel="noopener" href="https://wa.me/${S.waNumber}?text=${q}">WhatsApp</a><a class="btn" data-clear target="_blank" rel="noopener" href="https://t.me/share/url?url=${encodeURIComponent(S.tg)}&text=${q}">Telegram</a></div>`}</div>`;
  track(isO?"order":"callback",{total:tot,auto:sent});if(isO&&sent){put({});count()}
 });
