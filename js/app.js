@@ -11,7 +11,27 @@ const put=c=>{try{localStorage.setItem("ugli-cart",JSON.stringify(c))}catch{}};
 const page=document.body.dataset.page;
 const track=(n,d)=>{(window.dataLayer=window.dataLayer||[]).push({event:n,...d});if(S.ymId&&window.ym)window.ym(S.ymId,"reachGoal",n)};
 if(S.ymId){(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();k=e.createElement(t);a=e.getElementsByTagName(t)[0];k.async=1;k.src=r;a.parentNode.insertBefore(k,a)})(window,document,"script","https://mc.yandex.ru/metrika/tag.js","ym");window.ym(S.ymId,"init",{clickmap:true,trackLinks:true,accurateTrackBounce:true})}
-document.head.insertAdjacentHTML("beforeend",`<script type="application/ld+json">${JSON.stringify({"@context":"https://schema.org","@type":"FoodEstablishment",name:S.name,telephone:S.phone,servesCuisine:"Шашлык",priceRange:"BYN",address:{"@type":"PostalAddress",addressLocality:S.city,addressCountry:"BY",streetAddress:S.address},geo:{"@type":"GeoCoordinates",latitude:S.lat,longitude:S.lng},openingHours:`Mo-Su ${S.open}-${S.close}`,sameAs:[S.tg,S.ig]})}<\/script>`);
+document.head.insertAdjacentHTML("beforeend",`<script type="application/ld+json">${JSON.stringify({
+"@context":"https://schema.org",
+"@type":["FoodEstablishment","LocalBusiness"],
+"name":S.name,
+"alternateName":"Угли — шашлык с мангала",
+"description":"Доставка горячего шашлыка на берёзовых углях по Столбцам. Сеты, свинина, курица, люля-кебаб, овощи гриль.",
+"telephone":S.phone,
+"url":location.origin+location.pathname.replace(/[^/]*$/,""),
+"image":location.origin+location.pathname.replace(/[^/]*$/,"")+"img/hero.jpg",
+"servesCuisine":["Шашлык","Барбекю","Кавказская кухня"],
+"priceRange":"$$",
+"currenciesAccepted":"BYN",
+"paymentAccepted":"Cash, Credit Card, ERIP",
+"address":{"@type":"PostalAddress","addressLocality":S.city,"addressCountry":"BY","streetAddress":S.address,"addressRegion":"Минская область"},
+"geo":{"@type":"GeoCoordinates","latitude":S.lat,"longitude":S.lng},
+"openingHoursSpecification":{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":S.open,"closes":S.close},
+"openingHours":`Mo-Su ${S.open}-${S.close}`,
+"hasMenu":location.origin+location.pathname.replace(/[^/]*$/,"")+"menu.html",
+"areaServed":{"@type":"City","name":S.city},
+"sameAs":[S.tg,S.ig].filter(Boolean)
+})}<\/script>`);
 const MARK='<img src="img/logo.png" alt="" width="30" height="30">';
 const nav=[["index.html","Главная","index"],["menu.html","Меню","menu"],["contacts.html#delivery","Доставка и оплата","delivery"],["contacts.html","Контакты","contacts"]];
 document.body.insertAdjacentHTML("afterbegin",`<header class="hd"><div class="wrap"><a class="logo" href="index.html"><span class="mk">${MARK}</span>${S.name}</a>
@@ -53,7 +73,7 @@ const IMGS=new Set(PHOTOS);
 const SV={rib:'<path d="M14 34h58a15 15 0 0 1 0 30H14z"/><circle cx="14" cy="38" r="8"/><circle cx="14" cy="60" r="8"/>',leg:'<ellipse cx="40" cy="40" rx="24" ry="20"/><path d="M52 54 76 78" stroke="currentColor" stroke-width="8" stroke-linecap="round" fill="none"/><circle cx="80" cy="76" r="7"/><circle cx="74" cy="85" r="7"/>',lamb:'<path d="M10 86 90 14" stroke="currentColor" stroke-width="3" fill="none"/><g transform="rotate(-42 50 50)"><rect x="16" y="38" width="22" height="24" rx="8"/><rect x="42" y="38" width="14" height="24" rx="6" opacity=".6"/><rect x="60" y="38" width="22" height="24" rx="8"/></g>',lula:'<path d="M10 86 90 14" stroke="currentColor" stroke-width="3" fill="none"/><g transform="rotate(-42 50 50)"><rect x="12" y="38" width="76" height="24" rx="12"/></g>',fish:'<ellipse cx="44" cy="50" rx="32" ry="18"/><path d="M72 50 94 32v36z"/><circle cx="28" cy="45" r="3.5" fill="#000" opacity=".4"/>',cake:'<ellipse cx="50" cy="66" rx="36" ry="13" opacity=".6"/><ellipse cx="50" cy="52" rx="36" ry="13" opacity=".8"/><ellipse cx="50" cy="38" rx="36" ry="13"/>',cup:'<path d="M26 26h48l-6 56H32z"/><path d="M56 26 66 8" stroke="currentColor" stroke-width="5" stroke-linecap="round" fill="none"/>',bot:'<path d="M43 8h14v16l9 13v46a7 7 0 0 1-7 7H41a7 7 0 0 1-7-7V37l9-13z"/>'};
 const NF={p3:"rib",m3:"rib",b3:"rib",c4:"leg",b2:"lamb",l3:"lula",f1:"fish",f2:"fish",s5:"cake",d1:"cup",d2:"cup",d3:"cup",d4:"bot"};
 const nfi=(k,c)=>`<i class="nf nf-${c}"><svg viewBox="0 0 100 100" fill="currentColor" aria-hidden="true">${SV[k]}</svg></i>`;
-const img=p=>IMGS.has(p.id)?`<img src="img/menu/${p.id}.jpg" alt="${p.name}" loading="lazy" width="480" height="360">`:nfi(NF[p.id]||"lamb",p.cat);
+const img=p=>IMGS.has(p.id)?`<img src="img/menu/${p.id}.jpg" alt="${p.name} — доставка шашлыка в Столбцах" loading="lazy" width="480" height="360">`:nfi(NF[p.id]||"lamb",p.cat);
 const TG={hit:"Хит",new:"Новинка",hot:"Остро"};
 const srv=p=>["pork","chicken","beef","fish","lula"].includes(p.cat)?`<p class="srv">С маринованным луком и зеленью, лаваш отдельно${p.tag==="hot"?" · острое":""}</p>`:p.cat==="marinade"?'<p class="srv">Сырое, вес указан до приготовления</p>':"";
 const card=p=>{const s=SC[p.id],d=s?`${s[1]}: ${s[2].join(", ")}`:p.desc,ln=page==="index",u=`menu.html#${p.id}`,tg=p.tag?`<span class="tag ${p.tag}">${TG[p.tag]}</span>`:"";return`<article class="card"${page==="menu"?` id="${p.id}"`:""} data-id="${p.id}">${ln?`<a class="ph" href="${u}" aria-label="${p.name} — в меню">${img(p)}${tg}</a>`:`<div class="ph">${img(p)}${tg}</div>`}<div class="cb"><h3>${ln?`<a href="${u}">${p.name}</a>`:p.name}</h3><p class="d">${d}</p>${srv(p)}<div class="buy"><b>${byn(p.price)}<small>${p.w}</small></b><button class="btn sm" type="button" data-add>В корзину</button></div></div></article>`};
