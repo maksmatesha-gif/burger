@@ -131,7 +131,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--ac);outline:0}
 @media(prefers-reduced-motion:reduce){.ring{animation:none}.boot{display:none}}
 
 /* v2: мобильная шапка, бургер, конверты, иконки без фото */
-body{overflow-x:hidden}.ph{display:block}
+html{overflow-x:hidden}.hero{overflow-x:clip}.ph{display:block}
 .card,.env{scroll-margin-top:130px;transition:box-shadow .4s}.hl{box-shadow:0 0 0 3px var(--sun)}
 .cb h3 a:hover{color:var(--ac)}
 .logo{display:flex;align-items:center;min-width:0}.hd .wrap{gap:12px}
@@ -165,3 +165,4 @@ body{overflow-x:hidden}.ph{display:block}
 }
 @media(max-width:860px){.env-buy{flex-direction:row!important;align-items:center!important;gap:10px}.env-buy .btn{margin-left:auto}}
 .nav a{white-space:nowrap}
+.mk img,.bm img{width:100%;height:100%;display:block}.bm img{height:auto}
