@@ -15,11 +15,11 @@ document.head.insertAdjacentHTML("beforeend",`<script type="application/ld+json"
 const MARK='<svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="#a3243b"/><g transform="translate(24 86) rotate(-35)"><rect y="-2" width="92" height="4" rx="2" fill="#fff"/><rect x="14" y="-17" width="24" height="34" rx="9" fill="#f4b63f"/><rect x="42" y="-17" width="10" height="34" rx="5" fill="#cdb2e0"/><rect x="56" y="-17" width="24" height="34" rx="9" fill="#f4b63f"/></g></svg>';
 const nav=[["index.html","Главная","index"],["menu.html","Меню","menu"],["contacts.html#delivery","Доставка и оплата","delivery"],["contacts.html","Контакты","contacts"]];
 document.body.insertAdjacentHTML("afterbegin",`<header class="hd"><div class="wrap"><a class="logo" href="index.html"><span class="mk">${MARK}</span>${S.name}</a>
-<nav class="nav" id="nav">${nav.map(n=>`<a href="${n[0]}"${n[2]===page?' aria-current="page"':""}>${n[1]}</a>`).join("")}</nav><span class="sp"></span>
-<div class="socs">${socs()}</div><a class="tel" href="tel:${S.phoneHref}">${S.phone}</a>
-<button class="btn sm line" data-cb type="button">Звонок</button>
-<a class="cartbtn" href="cart.html" aria-label="Корзина">Корзина <b id="cnt">0</b></a>
-<button class="burger" id="bg" type="button" aria-label="Меню">☰</button></div></header>`);
+<nav class="nav" id="nav" aria-label="Основное меню">${nav.map(n=>`<a href="${n[0]}"${n[2]===page?' aria-current="page"':""}>${n[1]}</a>`).join("")}<div class="nav-x"><a class="nav-tel" href="tel:${S.phoneHref}">${S.phone}</a><div class="socs">${socs()}</div></div></nav><span class="sp"></span>
+<div class="socs hs">${socs()}</div><a class="tel" href="tel:${S.phoneHref}">${S.phone}</a>
+<button class="btn sm line hcb" data-cb type="button">Звонок</button>
+<a class="cartbtn" href="cart.html" aria-label="Корзина"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 11H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="cw">Корзина</span><b id="cnt">0</b></a>
+<button class="burger" id="bg" type="button" aria-label="Меню" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button></div></header>`);
 const L=S.legal;
 document.body.insertAdjacentHTML("beforeend",`<footer class="ft"><div class="wrap"><div><a class="logo" href="index.html"><span class="mk">${MARK}</span>${S.name}</a><p>Шашлык на мангале с доставкой по г. ${S.city}.</p><div class="socs" style="margin-top:10px">${socs()}</div></div>
 <div><h4>Меню</h4><p><a href="menu.html">Всё меню</a></p><p><a href="cart.html">Корзина</a></p><p><a href="contacts.html#delivery">Доставка и оплата</a></p><p><a href="contacts.html">Контакты</a></p></div>
@@ -35,7 +35,12 @@ $$("form[data-form]").forEach(f=>f.insertAdjacentHTML("afterbegin",'<input name=
 $$("form[data-form]:not([data-order])").forEach(f=>f.insertAdjacentHTML("beforeend",'<p class="fine">Отправляя форму, вы соглашаетесь с <a href="legal.html#privacy">политикой конфиденциальности</a>.</p>'));
 $$("[data-s]").forEach(e=>{const k=e.dataset.s;e.textContent=["minOrder","freeFrom","fee"].includes(k)?S[k]+" Br":S[k]});
 const toast=m=>{const t=$("#toast");t.textContent=m;t.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>t.hidden=true,1800)};
-$("#bg").onclick=()=>$("#nav").classList.toggle("open");
+const nv=$("#nav"),bg=$("#bg"),setNav=o=>{nv.classList.toggle("open",o);bg.setAttribute("aria-expanded",o)};
+bg.onclick=()=>setNav(!nv.classList.contains("open"));
+nv.addEventListener("click",e=>{if(e.target.closest("a"))setNav(false)});
+document.addEventListener("click",e=>{if(!e.target.closest(".hd"))setNav(false)});
+addEventListener("keydown",e=>{if(e.key==="Escape")setNav(false)});
+matchMedia("(min-width:861px)").addEventListener("change",e=>{if(e.matches)setNav(false)});
 const cm=$("#cbm");
 document.addEventListener("click",e=>{
  if(e.target.closest("[data-cb]"))cm.hidden=false;
@@ -44,19 +49,27 @@ document.addEventListener("click",e=>{
  const a=e.target.closest("[data-add]");if(a){const c=get(),id=a.closest("[data-id]").dataset.id;c[id]=(c[id]||0)+1;put(c);count();toast("Добавлено: "+P[id].name);track("add_to_cart",{id});if(cb)drawCart()}
 });
 function count(){const c=get();let n=0,s=0;for(const[i,q]of Object.entries(c))if(P[i]){n+=q;s+=P[i].price*q}$("#cnt").textContent=n;$("#cnt2").textContent=n?byn(s):"пусто"}
-const img=p=>`<img src="img/menu/${p.id}.jpg" alt="${p.name}" loading="lazy" width="400" height="300" onerror="this.onerror=null;this.src='img/placeholder.svg'">`;
+const IMGS=new Set(PHOTOS);
+const SV={rib:'<path d="M14 34h58a15 15 0 0 1 0 30H14z"/><circle cx="14" cy="38" r="8"/><circle cx="14" cy="60" r="8"/>',leg:'<ellipse cx="40" cy="40" rx="24" ry="20"/><path d="M52 54 76 78" stroke="currentColor" stroke-width="8" stroke-linecap="round" fill="none"/><circle cx="80" cy="76" r="7"/><circle cx="74" cy="85" r="7"/>',lamb:'<path d="M10 86 90 14" stroke="currentColor" stroke-width="3" fill="none"/><g transform="rotate(-42 50 50)"><rect x="16" y="38" width="22" height="24" rx="8"/><rect x="42" y="38" width="14" height="24" rx="6" opacity=".6"/><rect x="60" y="38" width="22" height="24" rx="8"/></g>',lula:'<path d="M10 86 90 14" stroke="currentColor" stroke-width="3" fill="none"/><g transform="rotate(-42 50 50)"><rect x="12" y="38" width="76" height="24" rx="12"/></g>',fish:'<ellipse cx="44" cy="50" rx="32" ry="18"/><path d="M72 50 94 32v36z"/><circle cx="28" cy="45" r="3.5" fill="#000" opacity=".4"/>',cake:'<ellipse cx="50" cy="66" rx="36" ry="13" opacity=".6"/><ellipse cx="50" cy="52" rx="36" ry="13" opacity=".8"/><ellipse cx="50" cy="38" rx="36" ry="13"/>',cup:'<path d="M26 26h48l-6 56H32z"/><path d="M56 26 66 8" stroke="currentColor" stroke-width="5" stroke-linecap="round" fill="none"/>',bot:'<path d="M43 8h14v16l9 13v46a7 7 0 0 1-7 7H41a7 7 0 0 1-7-7V37l9-13z"/>'};
+const NF={p3:"rib",m3:"rib",b3:"rib",c4:"leg",b2:"lamb",l3:"lula",f1:"fish",f2:"fish",s5:"cake",d1:"cup",d2:"cup",d3:"cup",d4:"bot"};
+const nfi=(k,c)=>`<i class="nf nf-${c}"><svg viewBox="0 0 100 100" fill="currentColor" aria-hidden="true">${SV[k]}</svg></i>`;
+const img=p=>IMGS.has(p.id)?`<img src="img/menu/${p.id}.jpg" alt="${p.name}" loading="lazy" width="480" height="360">`:nfi(NF[p.id]||"lamb",p.cat);
 const TG={hit:"Хит",new:"Новинка",hot:"Остро"};
 const srv=p=>["pork","chicken","beef","fish","lula"].includes(p.cat)?`<p class="srv">С маринованным луком и зеленью, лаваш отдельно${p.tag==="hot"?" · острое":""}</p>`:p.cat==="marinade"?'<p class="srv">Сырое, вес указан до приготовления</p>':"";
-const card=p=>{const s=SC[p.id],d=s?`${s[1]}: ${s[2].join(", ")}`:p.desc;return`<article class="card" data-id="${p.id}"><div class="ph">${img(p)}${p.tag?`<span class="tag ${p.tag}">${TG[p.tag]}</span>`:""}</div><div class="cb"><h3>${p.name}</h3><p class="d">${d}</p>${srv(p)}<div class="buy"><b>${byn(p.price)}<small>${p.w}</small></b><button class="btn sm" type="button" data-add>В корзину</button></div></div></article>`};
-const sets=$("#sets");if(sets){sets.innerHTML=SETS.map(([id,who,comp])=>{const p=P[id];return`<article class="env" data-id="${id}"><button class="env-face" type="button" aria-expanded="false"><div class="ph">${img(p)}<i class="flap"></i><b class="seal">${S.name[0]}</b><span class="who">${who}</span></div><span class="env-meta"><b>${p.name}</b><small>${p.w} · нажмите, чтобы вскрыть состав</small></span></button><div class="env-letter"><div><ul class="comp">${comp.map(x=>`<li>${x}</li>`).join("")}</ul></div></div><div class="buy env-buy"><b>${byn(p.price)}</b><button class="btn sm" type="button" data-add>В корзину</button></div></article>`}).join("");
- sets.addEventListener("click",e=>{const f=e.target.closest(".env-face");if(!f)return;const c=f.closest(".env"),o=c.classList.toggle("is-open");f.setAttribute("aria-expanded",o);f.querySelector("small").textContent=o?"нажмите, чтобы закрыть":P[c.dataset.id].w+" · нажмите, чтобы вскрыть состав"})}
+const card=p=>{const s=SC[p.id],d=s?`${s[1]}: ${s[2].join(", ")}`:p.desc,ln=page==="index",u=`menu.html#${p.id}`,tg=p.tag?`<span class="tag ${p.tag}">${TG[p.tag]}</span>`:"";return`<article class="card"${page==="menu"?` id="${p.id}"`:""} data-id="${p.id}">${ln?`<a class="ph" href="${u}" aria-label="${p.name} — в меню">${img(p)}${tg}</a>`:`<div class="ph">${img(p)}${tg}</div>`}<div class="cb"><h3>${ln?`<a href="${u}">${p.name}</a>`:p.name}</h3><p class="d">${d}</p>${srv(p)}<div class="buy"><b>${byn(p.price)}<small>${p.w}</small></b><button class="btn sm" type="button" data-add>В корзину</button></div></div></article>`};
+const openEnv=(c,o)=>{c.classList.toggle("is-open",o);$(".env-face",c).setAttribute("aria-expanded",o);$(".hint",c).textContent=o?"Скрыть состав":"Показать состав"};
+const env=(id,who,comp,inMenu)=>{const p=P[id];return`<article class="env" id="${id}" data-id="${id}"><button class="env-face" type="button" aria-expanded="false"><span class="ph">${img(p)}<i class="flap"></i><b class="seal">${S.name[0]}</b><span class="who">${who}</span></span><span class="env-meta"><b>${p.name}</b><em class="for">${who}</em><small>${p.w}</small><span class="hint">Показать состав</span></span></button><div class="env-letter"><div><ul class="comp">${comp.map(x=>`<li>${x}</li>`).join("")}</ul></div></div><div class="buy env-buy"><b>${byn(p.price)}</b>${inMenu?"":`<a class="lnk" href="menu.html#${id}">В меню</a>`}<button class="btn sm" type="button" data-add>В корзину</button></div></article>`};
+if(page==="index"&&$("#sets"))$("#sets").innerHTML=SETS.map(([id,w,c])=>env(id,w,c,false)).join("");
+document.addEventListener("click",e=>{const f=e.target.closest(".env-face");if(f){const c=f.closest(".env");openEnv(c,!c.classList.contains("is-open"))}});
 const hits=$("#hits");if(hits)hits.innerHTML=Object.values(P).filter(p=>p.tag==="hit"&&p.cat!=="sets").map(card).join("");
 const why=$("#why");if(why)why.innerHTML=WHY.map(w=>`<div class="box"><h3>${w[0]}</h3><p>${w[1]}</p></div>`).join("");
 if(REVIEWS.length&&$("#revSec")){$("#revSec").hidden=false;$("#revs").innerHTML=REVIEWS.map(r=>`<figure class="box" style="margin:0"><blockquote>${r.text}</blockquote><figcaption>${r.name}${r.src?` · ${r.url?`<a href="${r.url}" target="_blank" rel="noopener">${r.src}</a>`:r.src}`:""}</figcaption></figure>`).join("")}
-const CI={sets:"set2",pork:"p1",chicken:"c2",beef:"b1",lula:"l1",sides:"s1",marinade:"m1",sauce:"z3"};
-const chips=$("#chips");if(chips)chips.innerHTML=CATS.map(c=>`<a class="tile" href="menu.html#${c[0]}">${CI[c[0]]?`<img src="img/menu/${CI[c[0]]}.jpg" alt="" loading="lazy" onerror="this.remove()">`:""}<span>${c[1]}</span></a>`).join("");
+const CI={pork:"p2",chicken:"c2",beef:"b1",lula:"l2",sides:"s2",marinade:"m1",sauce:"z2"},TI={fish:"fish",drinks:"cup"};
+const chips=$("#chips");if(chips)chips.innerHTML=CATS.filter(c=>c[0]!=="sets").map(c=>`<a class="tile" href="menu.html#${c[0]}">${CI[c[0]]?`<img src="img/menu/${CI[c[0]]}.jpg" alt="" loading="lazy" width="320" height="240">`:nfi(TI[c[0]]||"lamb",c[0])}<span>${c[1]}</span></a>`).join("");
 const mn=$("#menuBox");if(mn){$("#tabs").innerHTML=CATS.map(c=>`<a class="chip" href="#${c[0]}">${c[1]}</a>`).join("");
- mn.innerHTML=CATS.map(c=>`<section class="menu-sec" id="${c[0]}"><h2>${c[1]}</h2><div class="grid">${Object.values(P).filter(p=>p.cat===c[0]).map(card).join("")}</div></section>`).join("")}
+ mn.innerHTML=CATS.map(c=>`<section class="menu-sec" id="${c[0]}"><h2>${c[1]}</h2>${c[0]==="sets"?`<div class="setgrid">${SETS.map(([id,w,cp])=>env(id,w,cp,true)).join("")}</div>`:`<div class="grid">${Object.values(P).filter(p=>p.cat===c[0]).map(card).join("")}</div>`}</section>`).join("");
+ const t=location.hash.length>1&&document.getElementById(decodeURIComponent(location.hash.slice(1)));
+ if(t&&t.matches(".card,.env")){if(t.matches(".env"))openEnv(t,true);t.classList.add("hl");setTimeout(()=>t.classList.remove("hl"),2600)}}
 $$("[data-map]").forEach(m=>{const d=.012;m.innerHTML=`<iframe class="map" loading="lazy" title="Карта: ${S.address}" src="https://www.openstreetmap.org/export/embed.html?bbox=${S.lng-d},${S.lat-d/2},${S.lng+d},${S.lat+d/2}&layer=mapnik&marker=${S.lat},${S.lng}"></iframe>`});
 $$("[data-soc]").forEach(e=>e.innerHTML=socs());
 /* корзина */
